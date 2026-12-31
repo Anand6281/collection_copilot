@@ -9,8 +9,7 @@ A portfolio project that shows an AI copilot built with Claude. It is not meant 
 ## Next steps
 
 1. [ ] Put each business's name on its reminders, with replies going to them. Today they are signed "Accounts team". Do this before turning on automatic reminders for real customers.
-2. [ ] Push to GitHub. The project has its own local git repository now, separate from the one in the user folder.
-3. [ ] Decide about the failing eval case (see Open decisions).
+2. [ ] Decide about the failing eval case (see Open decisions).
 
 Before going online:
 
@@ -39,6 +38,7 @@ Before going online:
 | Ask your documents | Works | Real answers in the browser, including from a document added there |
 | Subscription, $29 a month | Works in test mode | Test card payment turned the plan active. **Manage billing** opens the Stripe portal |
 | Stripe invoices | Works in test mode | Test invoice imported, paid, and marked paid |
+| Public demo | Live at https://collection-copilot-two.vercel.app | Every page loads. Vercel, demo mode, no keys. A push to `main` on GitHub deploys it again |
 | API and MCP server | Work with sample data | Both answered a question. Not tried with real data |
 | HubSpot | Works | A real reminder was sent from the app and logged as a note on the matching contact |
 | QuickBooks, Microsoft 365, Apollo, Instantly, Sentry, scheduled jobs | Not tested | No keys |

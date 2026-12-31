@@ -1,5 +1,7 @@
 # Collections copilot
 
+**[Try the live demo](https://collection-copilot-two.vercel.app)** (sample data and scripted answers, no sign-up)
+
 An AI copilot that helps a small business get paid. It finds late invoices, drafts the reminder emails with Claude, and answers questions about invoices and company documents, always quoting its source.
 
 ![Claude API](https://img.shields.io/badge/Claude_API-D97757?logo=claude&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![Next.js 16](https://img.shields.io/badge/Next.js_16-000000?logo=nextdotjs&logoColor=white) ![React 19](https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB) ![Fastify 5](https://img.shields.io/badge/Fastify_5-000000?logo=fastify&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white) ![Stripe](https://img.shields.io/badge/Stripe-635BFF?logo=stripe&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white) ![MCP](https://img.shields.io/badge/MCP-444444?logo=modelcontextprotocol&logoColor=white)
