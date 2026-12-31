@@ -21,6 +21,30 @@ Stripe webhook ----+
 QuickBooks cron ---+-> Postgres (RLS) -> daily job -> Claude agent -> code checks -> person approves (or automatic reminders) -> Microsoft 365 -> HubSpot note
 ```
 
+## Every feature, step by step
+
+Recorded in the real app with sample customers. The Claude answers and Stripe test payments are real. Waiting time is cut, and no email was sent to the sample customers.
+
+### Invoices: add, draft, approve, send
+
+![Signing up, adding an invoice, an unclear amount being refused, Claude drafting the reminder, a person sending it, and the note in HubSpot](docs/invoices.gif)
+
+### Payments: subscribe and get paid with Stripe
+
+![Paying for a plan with a Stripe test card, then a customer invoice arriving from Stripe, being paid, and leaving the list](docs/payments.gif)
+
+### Ask: answers from an invoice or a document
+
+![Asking about an invoice and a company document, with quoted sources, and two questions the app declines to answer](docs/ask.gif)
+
+### Leads: research a company
+
+![Claude researching a company, listing facts with sources and a score, and drafting a first email](docs/leads.gif)
+
+### Automatic reminders
+
+![Turning on automatic reminders and choosing the days](docs/reminders.gif)
+
 ## A real email, delivered
 
 Claude wrote this reminder, a person approved it in the app, and Resend delivered it. The invoice is a test one. HubSpot got a copy as a note on the contact.
@@ -155,3 +179,7 @@ Automatic reminders need the daily job, which Vercel runs at 13:00 UTC once `CRO
 9. **Subscriptions (optional):** create a recurring price in Stripe, set `STRIPE_PRICE_ID` and `APP_URL`, turn on the customer portal, and send `customer.subscription.*` events to the webhook.
 
 Use test or sandbox accounts first.
+
+## License
+
+[MIT](LICENSE)
