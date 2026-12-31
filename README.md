@@ -21,6 +21,12 @@ Stripe webhook ----+
 QuickBooks cron ---+-> Postgres (RLS) -> daily job -> Claude agent -> code checks -> person approves (or automatic reminders) -> Microsoft 365 -> HubSpot note
 ```
 
+## A real email, delivered
+
+Claude wrote this reminder, a person approved it in the app, and Resend delivered it. The invoice is a test one. HubSpot got a copy as a note on the contact.
+
+<img src="docs/email-received.png" alt="The reminder open in Gmail on a phone. Subject: Friendly reminder, invoice HS-101 for $50.00" width="360">
+
 ## Tech stack
 
 | Layer | Tools |
