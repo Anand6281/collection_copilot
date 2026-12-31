@@ -65,6 +65,7 @@ Before going online:
 - **Dismissed drafts:** **Draft email** comes back and writes a new one. The daily job never replaces a dismissed draft.
 - **Ask about an invoice:** `/invoices/[id]` shows the details and answers questions from them (`invoiceDoc`, `forInvoice`). Code writes the facts. An answer must quote them, and cannot contain an amount that is not on the invoice. Chosen instead of PDF upload.
 - **README:** description, tech badges, tech stack, AI techniques and a diagram.
+- **Logo:** an open C with a tick. `apps/web/app/icon.svg` (browser tab and README), `apple-icon.png` (phones) and `components/brand.tsx` (sidebar and sign-in).
 - **License:** MIT.
 - **GitHub tests:** the database job failed twice on 2026-12-30 before any test ran, because looking up the latest Supabase CLI hit GitHub's rate limit. The version is now fixed at 3.8.0.
 - **Feature recordings:** `docs/invoices.gif`, `payments.gif`, `ask.gif`, `leads.gif` and `reminders.gif`, with sample data, real Claude answers and Stripe test payments.

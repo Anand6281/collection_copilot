@@ -122,6 +122,19 @@ test("an invoice answers questions about itself", async ({ page }) => {
   expect((await page.goto("/invoices/not-real"))!.status()).toBe(404);
 });
 
+test("the logo is in the sidebar, on sign-in and on the browser tab", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page.getByRole("navigation").locator(".brand svg")).toBeVisible();
+  const [brand, nav] = [(await page.getByRole("navigation").locator(".brand").boundingBox())!, (await page.getByRole("navigation").boundingBox())!];
+  expect(brand.height).toBeLessThan(40); // the name stays on one line
+  expect(await page.locator("nav .brand").evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
+  expect(brand.x + brand.width).toBeLessThanOrEqual(nav.x + nav.width);
+  const icon = await page.locator('link[rel="icon"]').first().getAttribute("href");
+  expect((await request.get(icon!)).headers()["content-type"]).toContain("svg");
+  await page.goto("/login");
+  await expect(page.locator(".brand svg")).toBeVisible();
+});
+
 test("jobs and webhooks reject unsigned calls", async ({ request }) => {
   expect((await request.get("/api/cron/follow-ups")).status()).toBe(401);
   expect((await request.get("/api/cron/quickbooks")).status()).toBe(401);

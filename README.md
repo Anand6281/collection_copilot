@@ -1,4 +1,6 @@
-# Collections copilot
+<img src="apps/web/app/icon.svg" alt="Collections Copilot logo: an open C with a tick running through it" width="88">
+
+# Collections Copilot
 
 **[Try the live demo](https://collection-copilot-two.vercel.app)** (sample data and scripted answers, no sign-up)
 

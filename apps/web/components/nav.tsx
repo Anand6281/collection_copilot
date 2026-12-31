@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Brand } from "./brand.tsx";
 import { SubmitButton } from "./submit-button.tsx";
 
 const LINKS = [["/", "Invoices"], ["/leads", "Leads"], ["/ask", "Ask"], ["/billing", "Billing"], ["/settings", "Settings"]] as const;
@@ -9,7 +10,7 @@ const NO_NAV = ["/login", "/signup", "/welcome"];
 export function Nav({ onSignOut }: { onSignOut?: () => Promise<void> }) {
   const path = usePathname();
   if (NO_NAV.includes(path)) return null;
-  return <nav aria-label="Main"><p className="brand">Collections Copilot</p>
+  return <nav aria-label="Main"><Brand />
     <div className="links">{LINKS.map(([href, label]) => <Link key={href} href={href} aria-current={path === href || (href === "/" && path.startsWith("/invoices")) ? "page" : undefined}>{label}</Link>)}</div>
     {onSignOut && <form action={onSignOut}><SubmitButton busy="Signing out…" quiet>Sign out</SubmitButton></form>}
   </nav>;
