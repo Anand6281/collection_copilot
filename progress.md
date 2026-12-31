@@ -63,6 +63,7 @@ Before going online:
 - **Automatic reminders:** `/settings`, `scheduledStage` and `runScheduled`. Off by default. Three days before the due date are chosen by the company, then one email in the final tone after it. "Needs a person" drafts are never sent automatically.
 - **Dismissed drafts:** **Draft email** comes back and writes a new one. The daily job never replaces a dismissed draft.
 - **Ask about an invoice:** `/invoices/[id]` shows the details and answers questions from them (`invoiceDoc`, `forInvoice`). Code writes the facts. An answer must quote them, and cannot contain an amount that is not on the invoice. Chosen instead of PDF upload.
+- **README:** description, tech badges, tech stack, AI techniques and a diagram.
 - **README recording:** `docs/demo.gif`, 34 seconds, made with sample data and real Claude answers.
 - **Forms:** keep what was typed when there is an error.
 

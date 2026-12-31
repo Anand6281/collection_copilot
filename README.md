@@ -1,5 +1,9 @@
 # Collections copilot
 
+An AI copilot that helps a small business get paid. It finds late invoices, drafts the reminder emails with Claude, and answers questions about invoices and company documents, always quoting its source.
+
+![Claude API](https://img.shields.io/badge/Claude_API-D97757?logo=claude&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![Next.js 16](https://img.shields.io/badge/Next.js_16-000000?logo=nextdotjs&logoColor=white) ![React 19](https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB) ![Fastify 5](https://img.shields.io/badge/Fastify_5-000000?logo=fastify&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white) ![Stripe](https://img.shields.io/badge/Stripe-635BFF?logo=stripe&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white) ![MCP](https://img.shields.io/badge/MCP-444444?logo=modelcontextprotocol&logoColor=white)
+
 ![Adding an invoice, letting Claude draft the reminder, sending it, then asking questions about the invoice and company documents](docs/demo.gif)
 
 *Recorded with sample data. The Claude answers are real; waiting time is cut and the email was not really sent.*
@@ -13,6 +17,46 @@ One app with three AI tools for a small business:
 ```
 Stripe webhook ----+
 QuickBooks cron ---+-> Postgres (RLS) -> daily job -> Claude agent -> code checks -> person approves (or automatic reminders) -> Microsoft 365 -> HubSpot note
+```
+
+## Tech stack
+
+| Layer | Tools |
+|---|---|
+| **AI** | Claude Sonnet 5.6 through the Anthropic TypeScript SDK |
+| **Retrieval (RAG)** | PostgreSQL full-text search, with quotes checked in code |
+| **Frontend** | Next.js 16, React 19 server components and server actions, plain CSS |
+| **Backend** | Next.js, Fastify 5 API, MCP server |
+| **Database and auth** | Supabase: PostgreSQL, Auth, row-level security |
+| **Payments and email** | Stripe subscriptions and invoices, Resend |
+| **Testing** | Node test runner, Playwright, SQL security tests, AI evals |
+| **Tooling** | TypeScript 6, Turborepo, GitHub Actions |
+
+Code for QuickBooks, Microsoft 365, HubSpot, Apollo, Instantly and Sentry is included, but has not been run against live accounts.
+
+### AI techniques
+
+| Technique | How it is used |
+|---|---|
+| **RAG** | Finds the matching documents first, then Claude answers from those only |
+| **Grounding check** | An answer is shown only if its quotes appear word for word in the source. Otherwise: "Your documents do not answer this" |
+| **Tool-using agent** | Claude looks up the customer and searches the company's policies before it writes an email |
+| **Web search** | Researches a company and cites a source for each fact |
+| **Structured output** | Email drafts and document answers follow a JSON schema |
+| **Guardrails** | Code checks amounts, links and wording. Claude gets one chance to fix a draft |
+| **Prompt-injection defence** | Notes and documents are treated as data. Instructions hidden in them are ignored |
+| **Human in the loop** | A person approves emails, unless the company turns on automatic reminders. Anything unusual always waits for a person |
+| **Evals** | Test questions and drafts run against real Claude, and measure quality and cost |
+
+### How a question is answered
+
+```mermaid
+flowchart LR
+  Q[Question] --> S[Search company documents<br/>PostgreSQL full-text]
+  S --> C[Claude answers<br/>and quotes the source]
+  C --> V{Is every quote<br/>in the source?}
+  V -- yes --> A[Show answer and source]
+  V -- no --> N["Your documents do not answer this"]
 ```
 
 ## Run it (no accounts needed)
