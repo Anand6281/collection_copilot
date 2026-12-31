@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
-        with: { version: latest }
+        with: { version: 3.8.0 } # an exact version, because looking up the latest one can hit GitHub's rate limit
       - run: supabase init --force
       - run: supabase db start
       - run: npm run test:db
