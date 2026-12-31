@@ -4,9 +4,9 @@ An AI copilot that helps a small business get paid. It finds late invoices, draf
 
 ![Claude API](https://img.shields.io/badge/Claude_API-D97757?logo=claude&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![Next.js 16](https://img.shields.io/badge/Next.js_16-000000?logo=nextdotjs&logoColor=white) ![React 19](https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB) ![Fastify 5](https://img.shields.io/badge/Fastify_5-000000?logo=fastify&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white) ![Stripe](https://img.shields.io/badge/Stripe-635BFF?logo=stripe&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white) ![MCP](https://img.shields.io/badge/MCP-444444?logo=modelcontextprotocol&logoColor=white)
 
-![Adding an invoice, letting Claude draft the reminder, sending it, then asking questions about the invoice and company documents](docs/demo.gif)
+![Adding an invoice, letting Claude draft the reminder, sending it, seeing it logged in HubSpot, then asking questions about the invoice and company documents](docs/demo.gif)
 
-*Recorded with sample data. The Claude answers are real; waiting time is cut and the email was not really sent.*
+*Recorded with sample data. The Claude answers and the HubSpot note are real; waiting time is cut and the email was not really sent.*
 
 One app with three AI tools for a small business:
 
@@ -28,11 +28,11 @@ QuickBooks cron ---+-> Postgres (RLS) -> daily job -> Claude agent -> code check
 | **Frontend** | Next.js 16, React 19 server components and server actions, plain CSS |
 | **Backend** | Next.js, Fastify 5 API, MCP server |
 | **Database and auth** | Supabase: PostgreSQL, Auth, row-level security |
-| **Payments and email** | Stripe subscriptions and invoices, Resend |
+| **Payments, email and CRM** | Stripe subscriptions and invoices, Resend, HubSpot |
 | **Testing** | Node test runner, Playwright, SQL security tests, AI evals |
 | **Tooling** | TypeScript 6, Turborepo, GitHub Actions |
 
-Code for QuickBooks, Microsoft 365, HubSpot, Apollo, Instantly and Sentry is included, but has not been run against live accounts.
+Code for QuickBooks, Microsoft 365, Apollo, Instantly and Sentry is included, but has not been run against live accounts.
 
 ### AI techniques
 

@@ -40,7 +40,8 @@ Before going online:
 | Subscription, $29 a month | Works in test mode | Test card payment turned the plan active. **Manage billing** opens the Stripe portal |
 | Stripe invoices | Works in test mode | Test invoice imported, paid, and marked paid |
 | API and MCP server | Work with sample data | Both answered a question. Not tried with real data |
-| QuickBooks, Microsoft 365, HubSpot, Apollo, Instantly, Sentry, scheduled jobs | Not tested | No keys |
+| HubSpot | Works | A real reminder was sent from the app and logged as a note on the matching contact |
+| QuickBooks, Microsoft 365, Apollo, Instantly, Sentry, scheduled jobs | Not tested | No keys |
 
 ## Database migrations
 
@@ -64,7 +65,7 @@ Before going online:
 - **Dismissed drafts:** **Draft email** comes back and writes a new one. The daily job never replaces a dismissed draft.
 - **Ask about an invoice:** `/invoices/[id]` shows the details and answers questions from them (`invoiceDoc`, `forInvoice`). Code writes the facts. An answer must quote them, and cannot contain an amount that is not on the invoice. Chosen instead of PDF upload.
 - **README:** description, tech badges, tech stack, AI techniques and a diagram.
-- **README recording:** `docs/demo.gif`, 34 seconds, made with sample data and real Claude answers.
+- **README recording:** `docs/demo.gif`, made with sample data, real Claude answers and a real HubSpot note.
 - **Forms:** keep what was typed when there is an error.
 
 ## Known limits
