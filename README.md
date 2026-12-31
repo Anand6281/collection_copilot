@@ -99,12 +99,12 @@ npx supabase init && npx supabase start && npm run test:db   # needs Docker and 
 
 The public demo still never sends anything.
 
-## How it covers the job description
+## Where to find things in the code
 
-| Requirement | Where |
+| Feature | Where |
 |---|---|
 | TypeScript monorepo (Turborepo), Next.js, React, Node.js | `turbo.json`, `apps/web`, `packages/*` |
-| Fastify API (extra, not in the job post) | `apps/api` |
+| Fastify API | `apps/api` |
 | Directing AI coding agents | `CLAUDE.md`, `docs/parallel-agents.md` |
 | Claude API: tools, structured output, agents, web search, retrieval | `packages/ai/src/` |
 | Prospect research and lead scoring | `packages/ai/src/researcher.ts`, `packages/core/src/leads.ts` |
@@ -120,7 +120,7 @@ The public demo still never sends anything.
 | Scheduled jobs that alert on failure | `apps/web/lib/cron.ts`, `apps/web/vercel.json` |
 | Vercel, Sentry, production issues | `apps/web/instrumentation.ts`, `docs/runbook.md` |
 
-Not covered: Inngest (Vercel cron is used instead) and search by meaning (Postgres full-text search is used instead of pgvector).
+Two simple choices on purpose: Vercel cron runs the scheduled jobs, and Postgres full-text search finds documents. With many more documents, pgvector would add search by meaning.
 
 ## Host the demo (free, no database)
 
