@@ -1,0 +1,8 @@
+"use client";
+import * as Sentry from "@sentry/nextjs";
+import { useEffect } from "react";
+
+export default function GlobalError({ error }: { error: Error }) {
+  useEffect(() => { Sentry.captureException(error); }, [error]);
+  return <html lang="en"><body><main><h1>Something broke</h1><p>The error was reported. Reload the page to try again.</p></main></body></html>;
+}

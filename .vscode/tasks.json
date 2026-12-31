@@ -1,0 +1,9 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "1. Install packages", "type": "shell", "command": "npm", "windows": { "command": "npm.cmd" }, "args": ["install"], "problemMatcher": [] },
+    { "label": "2. Start the app", "type": "shell", "command": "npm", "windows": { "command": "npm.cmd" }, "args": ["run", "dev"], "isBackground": true, "problemMatcher": [] },
+    { "label": "3. Run unit tests", "type": "shell", "command": "npm", "windows": { "command": "npm.cmd" }, "args": ["test"], "problemMatcher": [] },
+    { "label": "4. Production build", "type": "shell", "command": "npm", "windows": { "command": "npm.cmd" }, "args": ["run", "build"], "problemMatcher": [] }
+  ]
+}

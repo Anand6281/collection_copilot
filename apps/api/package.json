@@ -1,0 +1,17 @@
+{
+  "name": "@app/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@app/ai": "*",
+    "@app/core": "*",
+    "@app/db": "*",
+    "fastify": "^5.0.0"
+  }
+}

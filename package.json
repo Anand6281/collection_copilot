@@ -1,0 +1,35 @@
+{
+  "name": "collections-copilot",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "demo": "node scripts/demo.ts",
+    "check": "node --env-file-if-exists=apps/web/.env.local scripts/check.ts",
+    "build": "turbo run build",
+    "demo": "node scripts/demo.ts",
+    "check": "node --env-file-if-exists=apps/web/.env.local scripts/check.ts",
+    "typecheck": "tsc -p tsconfig.json && tsc -p apps/web/tsconfig.json",
+    "test": "turbo run test",
+    "test:db": "bash scripts/test-db.sh",
+    "test:e2e": "npm run e2e -w @app/web",
+    "check:rls": "node scripts/check-rls.ts",
+    "test:email": "node --env-file-if-exists=apps/web/.env.local scripts/send-test.ts",
+    "eval": "node --env-file-if-exists=apps/web/.env.local packages/ai/evals/run.ts",
+    "mcp": "node --env-file-if-exists=apps/mcp/.env apps/mcp/server.ts",
+    "api": "node --env-file-if-exists=apps/api/.env apps/api/src/server.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^6.0.0",
+    "turbo": "^2.0.0"
+  },
+  "packageManager": "npm@10.9.9"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@app/integrations",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@app/core": "*"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\""
+  }
+}

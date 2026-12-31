@@ -1,0 +1,14 @@
+{
+  "name": "@app/ai",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@app/core": "*",
+    "@anthropic-ai/sdk": "^1.25.0"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\""
+  }
+}
